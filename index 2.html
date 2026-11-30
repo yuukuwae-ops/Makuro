@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>マクロ経済学15講 スライド青文字 記述演習90</title>
+  <!-- iOS / PWA ホーム画面追加用メタタグ -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="マクロ青文字90" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#4472C4" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%234472C4'/%3E%3Ctext x='90' y='88' font-family='sans-serif' font-size='54' font-weight='900' fill='%23ffffff' text-anchor='middle'%3E%E3%83%9E%E3%82%AF%E3%83%AD%3C/text%3E%3Ctext x='90' y='138' font-family='sans-serif' font-size='40' font-weight='800' fill='%23dbeafe' text-anchor='middle'%3E%E9%9D%9290%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%234472C4'/%3E%3Ctext x='90' y='88' font-family='sans-serif' font-size='54' font-weight='900' fill='%23ffffff' text-anchor='middle'%3E%E3%83%9E%E3%82%AF%E3%83%AD%3C/text%3E%3Ctext x='90' y='138' font-family='sans-serif' font-size='40' font-weight='800' fill='%23dbeafe' text-anchor='middle'%3E%E9%9D%9290%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --blue: #4472C4;
+      --blue-dark: #2f5597;
+      --blue-soft: #eef3fb;
+      --blue-border: #c5d6f2;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --ng: #b91c1c;
+      --ng-bg: #fef2f2;
+      --ng-border: #fca5a5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      line-height: 1.6;
+      min-height: 100dvh;
+    }
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar-inner {
+      max-width: 760px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 9px; cursor: pointer;
+    }
+    .brand-badge {
+      background: var(--blue); color: #fff;
+      font-weight: 800; font-size: 12px;
+      padding: 4px 8px; border-radius: 8px; letter-spacing: 0.03em;
+    }
+    .brand-title {
+      font-size: 15px; font-weight: 800; color: var(--text);
+    }
+    .nav-btns { display: flex; gap: 6px; }
+    .nav-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      font-size: 13px; font-weight: 700; padding: 6px 11px; border-radius: 10px;
+      cursor: pointer; transition: 0.15s;
+    }
+    .nav-btn.active {
+      background: var(--blue); color: #fff; border-color: var(--blue);
+    }
+    .container {
+      max-width: 760px; margin: 16px auto 0; padding: 0 14px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+      box-shadow: 0 2px 10px rgba(30, 41, 59, 0.04);
+      margin-bottom: 14px;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--blue-soft); border: 1px solid var(--blue-border);
+      border-radius: 12px; padding: 11px 8px; text-align: center;
+    }
+    .stat-num { font-size: 22px; font-weight: 900; color: var(--blue-dark); line-height: 1.2; }
+    .stat-label { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .progress-wrap {
+      height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 6px;
+    }
+    .progress-bar {
+      height: 100%; background: linear-gradient(90deg, var(--blue), #60a5fa);
+      width: 0%; transition: width 0.3s ease;
+    }
+    .section-title {
+      font-size: 13px; font-weight: 800; color: var(--muted);
+      margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      font-size: 13px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
+      cursor: pointer; transition: 0.15s; user-select: none;
+    }
+    .chip.selected {
+      background: var(--blue); border-color: var(--blue); color: #fff;
+    }
+    .chip small { opacity: 0.8; font-weight: 600; margin-left: 3px; }
+    .mode-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px;
+    }
+    .mode-btn {
+      border: 1.5px solid var(--border); background: #fff; border-radius: 12px;
+      padding: 11px 10px; text-align: left; cursor: pointer; transition: 0.15s;
+    }
+    .mode-btn.selected {
+      border-color: var(--blue); background: var(--blue-soft);
+    }
+    .mode-btn-title { font-size: 14px; font-weight: 800; color: var(--text); display: block; }
+    .mode-btn-sub { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+    .primary-btn {
+      width: 100%; border: none; background: var(--blue); color: #fff;
+      font-size: 16px; font-weight: 800; padding: 14px 18px; border-radius: 13px;
+      cursor: pointer; transition: 0.15s;
+    }
+    .primary-btn:hover { background: var(--blue-dark); }
+    .primary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .sub-btn {
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      font-size: 13px; font-weight: 700; padding: 9px 13px; border-radius: 10px;
+      cursor: pointer; transition: 0.15s;
+    }
+    .sub-btn:hover { background: #f8fafc; }
+    .danger-btn {
+      border: 1px solid #fecaca; background: #fff; color: var(--ng);
+      font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer;
+    }
+    /* Quiz Screen */
+    .quiz-meta {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 8px; margin-bottom: 12px;
+    }
+    .badge-lec {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--blue-soft); color: var(--blue-dark);
+      border: 1px solid var(--blue-border);
+      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    }
+    .q-counter { font-size: 13px; font-weight: 800; color: var(--muted); }
+    .q-text {
+      font-size: 17px; font-weight: 700; line-height: 1.75; margin: 10px 0 16px;
+      letter-spacing: 0.01em;
+    }
+    .blank-pill {
+      display: inline-block; min-width: 72px; text-align: center;
+      padding: 0 10px; margin: 0 3px;
+      border-bottom: 2.5px solid var(--blue);
+      background: var(--blue-soft); color: var(--blue-dark);
+      border-radius: 6px 6px 2px 2px; font-weight: 800;
+    }
+    .input-row { display: flex; flex-direction: column; gap: 10px; }
+    .ans-input {
+      width: 100%; font-size: 17px; font-weight: 700;
+      padding: 13px 14px; border-radius: 12px;
+      border: 2px solid var(--blue-border); background: #fff; color: var(--text);
+      outline: none; transition: border-color 0.15s;
+    }
+    .ans-input:focus { border-color: var(--blue); }
+    .ans-input:disabled { background: #f8fafc; color: var(--muted); }
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .action-row .primary-btn { flex: 1; min-width: 140px; padding: 12px; font-size: 15px; }
+    .hint-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: var(--warn-bg); border: 1px solid #fde68a;
+      color: var(--warn); font-size: 13px; font-weight: 700;
+    }
+    .result-box {
+      margin-top: 14px; padding: 14px; border-radius: 13px; border: 1.5px solid;
+    }
+    .result-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .result-box.ng { background: var(--ng-bg); border-color: var(--ng-border); }
+    .result-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 15px; font-weight: 900; margin-bottom: 8px;
+    }
+    .result-box.ok .result-head { color: var(--ok); }
+    .result-box.ng .result-head { color: var(--ng); }
+    .correct-ans {
+      font-size: 18px; font-weight: 900; color: var(--blue-dark);
+      background: #fff; border: 1px solid var(--blue-border);
+      padding: 8px 12px; border-radius: 10px; margin-bottom: 8px;
+    }
+    .note-text { font-size: 13px; color: #334155; margin: 0; }
+    .self-grade-btn {
+      margin-top: 10px; border: 1.5px solid var(--ok); background: #fff; color: var(--ok);
+      font-size: 13px; font-weight: 800; padding: 8px 12px; border-radius: 9px; cursor: pointer;
+    }
+    .next-btn {
+      margin-top: 12px; width: 100%; border: none; background: #1e293b; color: #fff;
+      font-size: 15px; font-weight: 800; padding: 13px; border-radius: 12px; cursor: pointer;
+    }
+    /* List Screen */
+    .filter-bar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .search-input {
+      width: 100%; padding: 10px 13px; font-size: 14px; border-radius: 10px;
+      border: 1.5px solid var(--border); outline: none;
+    }
+    .search-input:focus { border-color: var(--blue); }
+    .redsheet-toggle {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #fff1f2; border: 1px solid #fecdd3; border-radius: 11px;
+      padding: 9px 12px; font-size: 13px; font-weight: 800; color: #be123c; cursor: pointer;
+    }
+    .list-item {
+      border: 1px solid var(--border); background: #fff; border-radius: 13px;
+      padding: 13px; margin-bottom: 10px;
+    }
+    .list-item-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+    }
+    .status-dot {
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    }
+    .status-dot.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .status-dot.ng { background: var(--ng-bg); color: var(--ng); border: 1px solid var(--ng-border); }
+    .status-dot.none { background: #f1f5f9; color: var(--muted); }
+    .list-ans {
+      display: inline-block; font-size: 15px; font-weight: 900; color: var(--blue-dark);
+      background: var(--blue-soft); padding: 4px 10px; border-radius: 8px;
+      cursor: pointer; user-select: none; transition: 0.15s;
+    }
+    .list-ans.masked {
+      background: #e11d48; color: transparent; text-shadow: none;
+    }
+    .list-q { font-size: 13px; color: var(--text); margin: 6px 0 4px; }
+    .list-note { font-size: 12px; color: var(--muted); margin: 0; }
+    .hidden { display: none !important; }
+    .finish-score { font-size: 38px; font-weight: 900; color: var(--blue); text-align: center; margin: 6px 0; }
+    .footer-tip { font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="goHomeBrand">
+        <span class="brand-badge">青文字90</span>
+        <span class="brand-title">マクロ経済学15講</span>
+      </div>
+      <div class="nav-btns">
+        <button class="nav-btn active" id="navHome">ホーム</button>
+        <button class="nav-btn" id="navList">一覧・赤シート</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ホーム画面 -->
+    <section id="viewHome">
+      <div class="card">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="statMastered">0 / 90</div>
+            <div class="stat-label">習得済み</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statWeak">0</div>
+            <div class="stat-label">弱点（要復習）</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statRate">0%</div>
+            <div class="stat-label">習得率</div>
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="homeProgressBar"></div></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted);">
+          <span>第1講〜第9講 スライド青文字（試験除外範囲除く）</span>
+          <button class="danger-btn" id="resetBtn">記録リセット</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>出題する講を選択（複数選択OK）</span>
+          <button class="sub-btn" style="padding:4px 9px; font-size:12px;" id="toggleAllLecs">全選択 / 解除</button>
+        </div>
+        <div class="chip-group" id="lectureChips"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>出題モード</span></div>
+        <div class="mode-grid" id="modeGrid">
+          <button class="mode-btn selected" data-mode="order">
+            <span class="mode-btn-title">順番通り</span>
+            <span class="mode-btn-sub">第1講から体系的に総点検</span>
+          </button>
+          <button class="mode-btn" data-mode="random">
+            <span class="mode-btn-title">ランダム</span>
+            <span class="mode-btn-sub">シャッフルして実力テスト</span>
+          </button>
+          <button class="mode-btn" data-mode="unmastered">
+            <span class="mode-btn-title">未習得のみ</span>
+            <span class="mode-btn-sub">まだ正解していない語句</span>
+          </button>
+          <button class="mode-btn" data-mode="weak">
+            <span class="mode-btn-title">弱点のみ</span>
+            <span class="mode-btn-sub">間違えた問題を集中的に</span>
+          </button>
+        </div>
+        <button class="primary-btn" id="startBtn">演習スタート（90問）</button>
+        <div class="footer-tip">記述入力・IME変換対応・表記ゆれ自動判定・オフライン動作</div>
+      </div>
+    </section>
+
+    <!-- 演習画面 -->
+    <section id="viewQuiz" class="hidden">
+      <div class="card">
+        <div class="quiz-meta">
+          <span class="badge-lec" id="quizBadge">第1講 p.2</span>
+          <span class="q-counter" id="quizCounter">1 / 90</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="quizProgressBar"></div></div>
+        <div class="q-text" id="quizText"></div>
+
+        <div class="input-row">
+          <input type="text" id="ansInput" class="ans-input" placeholder="答えを入力して Enter..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+          <div class="action-row" id="beforeAnswerBtns">
+            <button class="primary-btn" id="submitBtn">解答する</button>
+            <button class="sub-btn" id="hintBtn">ヒント</button>
+            <button class="sub-btn" id="passBtn">パス</button>
+          </div>
+        </div>
+
+        <div id="hintBox" class="hint-box hidden"></div>
+
+        <div id="resultBox" class="result-box hidden">
+          <div class="result-head">
+            <span id="resultTitle"></span>
+            <span id="userAnsEcho" style="font-size:12px; font-weight:700;"></span>
+          </div>
+          <div class="correct-ans" id="correctAnsText"></div>
+          <p class="note-text" id="noteText"></p>
+          <button class="self-grade-btn hidden" id="selfGradeBtn">自己採点で正解にする</button>
+          <button class="next-btn" id="nextBtn">次の問題へ（Enter）</button>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <button class="sub-btn" id="quitQuizBtn">ホームに戻る</button>
+      </div>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="viewFinish" class="hidden">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:14px; font-weight:800; color:var(--muted);">今回のセッション結果</div>
+        <div class="finish-score" id="finishScore">0 / 0</div>
+        <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:16px;" id="finishSub"></div>
+        <div class="action-row">
+          <button class="primary-btn" id="retryWrongBtn">間違えた問題だけ解き直す</button>
+          <button class="sub-btn" style="flex:1;" id="backHomeFromFinish">ホームに戻る</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 一覧・赤シート画面 -->
+    <section id="viewList" class="hidden">
+      <div class="card">
+        <div class="filter-bar">
+          <input type="search" id="searchInput" class="search-input" placeholder="キーワード・問題文で検索..." />
+          <div class="chip-group" id="listLecFilter"></div>
+          <div class="redsheet-toggle" id="redsheetToggle">
+            <span>赤シートモード（タップで答えを表示）</span>
+            <span id="redsheetState">OFF</span>
+          </div>
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:10px;" id="listCount"></div>
+        <div id="listContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "lec": 1,
+    "page": "p.2",
+    "q": "一国全体の経済活動の規模を測る際、経済学者が最も注目する活動の規模は［　　］活動である。",
+    "answer": "生産",
+    "accept": [
+      "生産",
+      "せいさん",
+      "生産活動"
+    ],
+    "note": "一国全体の生産活動が拡大する場合は景気が良く、縮小する場合は景気が悪いと捉えます。"
+  },
+  {
+    "id": 2,
+    "lec": 1,
+    "page": "p.2",
+    "q": "一国全体の生産活動の量と密接に関係し、生産活動の拡大・縮小によって良い・悪いが表される言葉を［　　］（business）という。",
+    "answer": "景気",
+    "accept": [
+      "景気",
+      "けいき"
+    ],
+    "note": "生産活動の拡大＝ビジネスが活発＝景気が良い、縮小＝景気が悪いと対応します。"
+  },
+  {
+    "id": 3,
+    "lec": 1,
+    "page": "p.3",
+    "q": "生産を行う上で必要な資源（「労働」や「資本」など）を総称して［　　］と呼ぶ。",
+    "answer": "生産要素",
+    "accept": [
+      "生産要素",
+      "せいさんようそ"
+    ],
+    "note": "マクロ経済学では、代表的な生産要素として「労働」と「資本」の2つを想定します。"
+  },
+  {
+    "id": 4,
+    "lec": 1,
+    "page": "p.3",
+    "q": "2大生産要素のうち、自動車工場で働く人やカフェの店員など、人の働きを指すものを［　　］という。",
+    "answer": "労働",
+    "accept": [
+      "労働",
+      "ろうどう"
+    ],
+    "note": "労働への対価は労働市場を通じて「賃金」として家計に支払われます。"
+  },
+  {
+    "id": 5,
+    "lec": 1,
+    "page": "p.3",
+    "q": "2大生産要素のうち、工場や機械設備、店舗やキッチン設備などの生産設備を指すものを［　　］という。",
+    "answer": "資本",
+    "accept": [
+      "資本",
+      "しほん"
+    ],
+    "note": "資本への対価は資産市場を通じて「利子・配当」として家計に支払われます。"
+  },
+  {
+    "id": 6,
+    "lec": 1,
+    "page": "p.3",
+    "q": "生産活動において、労働と資本を生産過程に［　　］（input）することで財・サービスが生み出される。",
+    "answer": "投入",
+    "accept": [
+      "投入",
+      "とうにゅう",
+      "インプット",
+      "input"
+    ],
+    "note": "労働と資本を投入（input）し、技術を用いて生産を行います。"
+  },
+  {
+    "id": 7,
+    "lec": 1,
+    "page": "p.4",
+    "q": "生産要素を投入し、生産という過程を経て財・サービスを生み出すことを［　　］（output）と呼ぶ。",
+    "answer": "産出",
+    "accept": [
+      "産出",
+      "さんしゅつ",
+      "アウトプット",
+      "output"
+    ],
+    "note": "投入（input）に対して、生み出された財・サービス側が産出（output）です。"
+  },
+  {
+    "id": 8,
+    "lec": 1,
+    "page": "p.7",
+    "q": "個別の経済主体ではなく、一国全体の経済のことを［　　］と呼ぶ。",
+    "answer": "マクロ経済",
+    "accept": [
+      "マクロ経済",
+      "まくろけいざい"
+    ],
+    "note": "フロー循環図では、マクロ経済を「企業」と「家計」に単純化して表します。"
+  },
+  {
+    "id": 9,
+    "lec": 1,
+    "page": "p.7",
+    "q": "フロー循環図において、生産要素を投入して生産活動を行う生産主体のことを［　　］と呼ぶ。",
+    "answer": "企業",
+    "accept": [
+      "企業",
+      "きぎょう"
+    ],
+    "note": "企業は生産要素市場から労働・資金を調達し、財市場へ財・サービスを供給します。"
+  },
+  {
+    "id": 10,
+    "lec": 1,
+    "page": "p.7",
+    "q": "フロー循環図において、生産要素を所有し、生産された財・サービスを消費する消費主体のことを［　　］と呼ぶ。",
+    "answer": "家計",
+    "accept": [
+      "家計",
+      "かけい"
+    ],
+    "note": "家計は労働や資金を提供して賃金・利子・配当を受け取り、財・サービスを購入します。"
+  },
+  {
+    "id": 11,
+    "lec": 1,
+    "page": "p.8",
+    "q": "フロー循環図における3つの市場のうち、企業が生産した財・サービスと家計の代金がやり取りされる市場を［　　］と呼ぶ。",
+    "answer": "財市場",
+    "accept": [
+      "財市場",
+      "ざいしじょう"
+    ],
+    "note": "3つの市場は「財市場」「資産市場（資本財市場）」「労働市場」です。"
+  },
+  {
+    "id": 12,
+    "lec": 1,
+    "page": "p.8",
+    "q": "フロー循環図における3つの市場のうち、資金と利子・配当がやり取りされる市場を［　　］（資本財市場）と呼ぶ。",
+    "answer": "資産市場",
+    "accept": [
+      "資産市場",
+      "しさんしじょう",
+      "資本財市場",
+      "資産市場（資本財市場）"
+    ],
+    "note": "資産市場（資本財市場）は、家計の貯蓄を企業の投資につなげる役割を持ちます。"
+  },
+  {
+    "id": 13,
+    "lec": 1,
+    "page": "p.8",
+    "q": "フロー循環図における3つの市場のうち、労働と賃金がやり取りされる市場を［　　］と呼ぶ。",
+    "answer": "労働市場",
+    "accept": [
+      "労働市場",
+      "ろうどうしじょう"
+    ],
+    "note": "IS-LM分析（第7〜9講）では財市場と資産市場に焦点を当て、労働市場は第10講以降で扱います。"
+  },
+  {
+    "id": 14,
+    "lec": 1,
+    "page": "p.8",
+    "q": "フロー循環図の3つの市場のうち、資産市場と労働市場をまとめて［　　］と呼ぶ。",
+    "answer": "生産要素市場",
+    "accept": [
+      "生産要素市場",
+      "せいさんようそしじょう"
+    ],
+    "note": "資本（資金）と労働という生産要素が取引される2つの市場の総称です。"
+  },
+  {
+    "id": 15,
+    "lec": 1,
+    "page": "p.12",
+    "q": "パンの生産における小麦や小麦粉のように、別の財を生産する過程で投入・消費される財を［　　］と呼ぶ。",
+    "answer": "中間財",
+    "accept": [
+      "中間財",
+      "ちゅうかんざい"
+    ],
+    "note": "生産額を単純合計すると中間財の価値が二重・三重に計算されてしまう問題が生じます。"
+  },
+  {
+    "id": 16,
+    "lec": 1,
+    "page": "p.13",
+    "q": "中間財の二重計算を避けるため、各生産者の生産額から中間財の価値を差し引いて求める新たな価値を［　　］という。",
+    "answer": "付加価値",
+    "accept": [
+      "付加価値",
+      "ふかかち"
+    ],
+    "note": "付加価値＝生産財の価値−中間財の価値。この合計が国内総生産（GDP）になります。"
+  },
+  {
+    "id": 17,
+    "lec": 1,
+    "page": "p.14",
+    "q": "一国における生産活動によって生み出された付加価値の合計を［　　］（GDP）と呼ぶ。",
+    "answer": "国内総生産",
+    "accept": [
+      "国内総生産",
+      "こくないそうせいさん",
+      "GDP"
+    ],
+    "note": "スライド青文字：「一国における生産活動によって生み出された付加価値の合計」であり「最終財の価値」とも一致します。"
+  },
+  {
+    "id": 18,
+    "lec": 1,
+    "page": "p.14",
+    "q": "小麦→小麦粉→パンの例における「パン」のように、それ以上加工されず消費等に回る財を［　　］といい、国内総生産はその価値に一致する。",
+    "answer": "最終財",
+    "accept": [
+      "最終財",
+      "さいしゅうざい"
+    ],
+    "note": "スライド青文字：「国内総生産は最終財の価値」であるともいうことができます。"
+  },
+  {
+    "id": 19,
+    "lec": 1,
+    "page": "p.18",
+    "q": "当該年の物価で測ったGDPであり、「貨幣単位」でGDPを計測したものを［　　］という。",
+    "answer": "名目GDP",
+    "accept": [
+      "名目GDP",
+      "めいもくGDP",
+      "めいもくじーでぃーぴー",
+      "名目国内総生産"
+    ],
+    "note": "当該年の名目GDP＝当該年の物価×当該年の生産量。価格変動の影響を受けます。"
+  },
+  {
+    "id": 20,
+    "lec": 1,
+    "page": "p.18",
+    "q": "基準年の物価で測ったGDPであり、価格変化の影響を取り除いて財・サービスの「量」の観点から計測したものを［　　］という。",
+    "answer": "実質GDP",
+    "accept": [
+      "実質GDP",
+      "じっしつGDP",
+      "じっしつじーでぃーぴー",
+      "実質国内総生産"
+    ],
+    "note": "財・サービスの生産量に変化がなければ実質的な生産活動は変化していません（スライドp.17青文字）。"
+  },
+  {
+    "id": 21,
+    "lec": 1,
+    "page": "p.21",
+    "q": "企業が生産した最終財の価値額（付加価値の合計）として捉えるGDPを［　　］という。",
+    "answer": "生産面から見たGDP",
+    "accept": [
+      "生産面から見たGDP",
+      "生産面GDP",
+      "せいさんめんからみたGDP"
+    ],
+    "note": "三面等価の原則を構成する3つの側面の1つで、売り手側の合計（Y）に対応します。"
+  },
+  {
+    "id": 22,
+    "lec": 1,
+    "page": "p.21",
+    "q": "家計・企業・政府・海外の経済主体による支出額の合計（Y = C + I + G + NX）として捉えるGDPを［　　］という。",
+    "answer": "支出面から見たGDP",
+    "accept": [
+      "支出面から見たGDP",
+      "支出面GDP",
+      "ししゅつめんからみたGDP"
+    ],
+    "note": "C, I, Gには一部輸入品が含まれるため、輸入IMを控除（NX = EX - IM）して一致させます。"
+  },
+  {
+    "id": 23,
+    "lec": 1,
+    "page": "p.24",
+    "q": "生産したけれど売れ残った財を、生産した企業が来年売るために自ら購入したとみなして投資 I に算入するものを［　　］と呼ぶ。",
+    "answer": "在庫投資",
+    "accept": [
+      "在庫投資",
+      "ざいことうし"
+    ],
+    "note": "在庫投資を含める概念整理により「生産された財の量＝購入された財の量」が事後的に成立します。"
+  },
+  {
+    "id": 24,
+    "lec": 1,
+    "page": "p.25",
+    "q": "賃金や利子・配当など、ある経済におけるすべての経済主体の所得の合計として計算されるGDPを［　　］（分配面から見たGDP）と呼ぶ。",
+    "answer": "所得面から見たGDP",
+    "accept": [
+      "所得面から見たGDP",
+      "所得面（分配面）から見たGDP",
+      "分配面から見たGDP",
+      "所得面GDP",
+      "分配面GDP"
+    ],
+    "note": "労働と資本の対価はすべて家計の所得となるため、生産額＝支出額＝所得額が成り立ちます。"
+  },
+  {
+    "id": 25,
+    "lec": 1,
+    "page": "p.26",
+    "q": "マクロ経済において、生産面・支出面・所得面から見たGDPがすべて等しくなる関係を［　　］と呼ぶ。",
+    "answer": "GDPの三面等価の原則",
+    "accept": [
+      "GDPの三面等価の原則",
+      "三面等価の原則",
+      "さんめんとうかのげんそく",
+      "GDP三面等価の原則"
+    ],
+    "note": "市場が均衡しているか否かに関わらず、在庫投資を含めることで会計上常に成立します。"
+  },
+  {
+    "id": 26,
+    "lec": 1,
+    "page": "p.26",
+    "q": "GDPの三面等価の原則の考え方にもとづいて、毎年GDPが計算されている統計体系を［　　］という。",
+    "answer": "国民所得勘定",
+    "accept": [
+      "国民所得勘定",
+      "こくみんしょとくかんじょう"
+    ],
+    "note": "スライドp.26青文字。第2講p.22でも「国民所得勘定における三面等価の原則」として再登場します。"
+  },
+  {
+    "id": 27,
+    "lec": 2,
+    "page": "p.2",
+    "q": "ケインズが『雇用・利子および貨幣の一般理論』で提唱した、生産水準が需要によって決定されるという考え方を［　　］という。",
+    "answer": "有効需要の原理",
+    "accept": [
+      "有効需要の原理",
+      "ゆうこうじゅようのげんり"
+    ],
+    "note": "需要が多ければ生産が増え、需要が少なければ生産が減るというケインズ経済学の中心的考え方です。"
+  },
+  {
+    "id": 28,
+    "lec": 2,
+    "page": "p.5",
+    "q": "消費関数 C = C(Y - T) において、所得 Y から租税 T を差し引いた Y - T のことを［　　］と呼ぶ。",
+    "answer": "可処分所得",
+    "accept": [
+      "可処分所得",
+      "かしょぶんしょとく"
+    ],
+    "note": "家計が自由に消費や貯蓄に回すことができる手取り所得のことです。"
+  },
+  {
+    "id": 29,
+    "lec": 2,
+    "page": "p.7",
+    "q": "所得が1単位増えたときの消費の増加分であり、消費関数の傾き（0 < MPC < 1）を［　　］（MPC）と呼ぶ。",
+    "answer": "限界消費性向",
+    "accept": [
+      "限界消費性向",
+      "げんかいしょうひせいこう",
+      "MPC"
+    ],
+    "note": "Marginal Propensity of Consume（MPC）。消費関数の傾きは45度線より緩やかになります。"
+  },
+  {
+    "id": 30,
+    "lec": 2,
+    "page": "p.8",
+    "q": "傾き（MPC）が0より大きく1より小さく、かつ縦軸切片が正の値（所得から独立に決まる消費）をとる消費関数を［　　］と呼ぶ。",
+    "answer": "ケインズ型消費関数",
+    "accept": [
+      "ケインズ型消費関数",
+      "けいんずがたしょうひかんすう"
+    ],
+    "note": "具体例は C = C0 + c(Y - T)。この2つの特徴により平均消費性向は所得増加に伴い逓減します。"
+  },
+  {
+    "id": 31,
+    "lec": 2,
+    "page": "p.10",
+    "q": "可処分所得 Y - T から消費 C を差し引いた残りを貯蓄 S と置いた関係式 S = (Y - T) - C(Y - T) = S(Y - T) を［　　］と呼ぶ。",
+    "answer": "貯蓄関数",
+    "accept": [
+      "貯蓄関数",
+      "ちょちくかんすう"
+    ],
+    "note": "限界消費性向が1より小さいため、所得増加分のうち消費に回されない分が貯蓄されます。"
+  },
+  {
+    "id": 32,
+    "lec": 2,
+    "page": "p.11",
+    "q": "貯蓄関数の傾きであり、限界消費性向との和が MPC + MPS = 1 となる指標を［　　］（MPS）と呼ぶ。",
+    "answer": "限界貯蓄性向",
+    "accept": [
+      "限界貯蓄性向",
+      "げんかいちょちくせいこう",
+      "MPS"
+    ],
+    "note": "Marginal Propensity of Saving（MPS）。1単位の所得増＝消費増（MPC）＋貯蓄増（MPS）。"
+  },
+  {
+    "id": 33,
+    "lec": 2,
+    "page": "p.12",
+    "q": "ある一定の可処分所得 Y - T に対する貯蓄の割合 S / (Y - T) のことを［　　］と呼ぶ。",
+    "answer": "平均貯蓄性向",
+    "accept": [
+      "平均貯蓄性向",
+      "へいきんちょちくせいこう"
+    ],
+    "note": "平均貯蓄性向＋平均消費性向＝1。所得の増加とともに平均貯蓄性向は増加します。"
+  },
+  {
+    "id": 34,
+    "lec": 2,
+    "page": "p.17",
+    "q": "45度線モデルにおいて、総需要と総供給が等しくなること（Y = Y^D）を「［　　］」という。",
+    "answer": "財市場が均衡する",
+    "accept": [
+      "財市場が均衡する",
+      "財市場の均衡",
+      "ざいしじょうがきんこうする",
+      "ざいしじょうのきんこう"
+    ],
+    "note": "スライドp.17青文字：「財市場が均衡する」とは総需要と総供給が等しくなることです。"
+  },
+  {
+    "id": 35,
+    "lec": 2,
+    "page": "p.17",
+    "q": "一国経済において生産された財・サービスの市場価値（付加価値）の大きさ（生産面から見たGDP、Y）のことを［　　］という。",
+    "answer": "総供給",
+    "accept": [
+      "総供給",
+      "そうきょうきゅう"
+    ],
+    "note": "スライドp.17青文字では総供給の定義「一国経済において生産された財・サービスの市場価値（付加価値）の大きさ」が強調されています。"
+  },
+  {
+    "id": 36,
+    "lec": 2,
+    "page": "p.25",
+    "q": "ΔY = {1 / (1 - MPC)} ΔI において、投資1単位の増加が均衡GDPを何倍増加させるかを表す係数 1 / (1 - MPC) を［　　］（投資乗数）と呼ぶ。",
+    "answer": "乗数",
+    "accept": [
+      "乗数",
+      "じょうすう",
+      "投資乗数",
+      "とうしじょうすう"
+    ],
+    "note": "0 < MPC < 1 のため、乗数 1 / (1 - MPC) は必ず1より大きい値になります。"
+  },
+  {
+    "id": 37,
+    "lec": 2,
+    "page": "p.26",
+    "q": "投資などの増加の結果、均衡GDPが当初の増加額を上回る大きさで増加することを［　　］という。",
+    "answer": "乗数効果",
+    "accept": [
+      "乗数効果",
+      "じょうすうこうか"
+    ],
+    "note": "例えば投資が1兆円増えると、GDPは1兆円以上（1/(1-MPC)兆円）拡大します。"
+  },
+  {
+    "id": 38,
+    "lec": 2,
+    "page": "p.27",
+    "q": "当初の投資ΔIの増加が所得増→消費増（MPC・ΔI）→さらなる所得増・消費増へと延々と連鎖する波及過程を［　　］と呼ぶ。",
+    "answer": "乗数プロセス",
+    "accept": [
+      "乗数プロセス",
+      "じょうすうぷろせす"
+    ],
+    "note": "この無限の波及プロセスをすべて足し合わせたものが ΔY = {1/(1-MPC)}ΔI になります。"
+  },
+  {
+    "id": 39,
+    "lec": 2,
+    "page": "p.28",
+    "q": "不況で投資が落ち込んだ際に政府支出を増やしてGDPの減少分を打ち消すような政策を［　　］と呼ぶ。",
+    "answer": "景気安定化政策",
+    "accept": [
+      "景気安定化政策",
+      "けいきあんていかせいさく"
+    ],
+    "note": "政府支出Gの増加も投資Iの増加とまったく同じ乗数 1/(1-MPC) でGDPに作用します。"
+  },
+  {
+    "id": 40,
+    "lec": 2,
+    "page": "p.31",
+    "q": "政府支出の増加が同額の増税（ΔT = ΔG：均衡予算）によって行われるとき、同額だけGDPが増大する（乗数が1になる）ことを［　　］と呼ぶ。",
+    "answer": "均衡予算乗数の定理",
+    "accept": [
+      "均衡予算乗数の定理",
+      "きんこうよさんじょうすうのていり",
+      "均衡予算乗数"
+    ],
+    "note": "ΔY = {1/(1-MPC)}ΔG - {MPC/(1-MPC)}ΔT = ΔG となり、財政赤字を出さなくてもGDPが増えます。"
+  },
+  {
+    "id": 41,
+    "lec": 3,
+    "page": "p.5",
+    "q": "追加的な1単位の投資（機械設備1台の購入など）によって得られると予想される収益率を［　　］と呼ぶ。",
+    "answer": "資本の限界効率",
+    "accept": [
+      "資本の限界効率",
+      "投資の限界効率",
+      "資本（投資）の限界効率",
+      "しほんのげんかいこうりつ",
+      "とうしのげんかいこうりつ"
+    ],
+    "note": "スライドp.7青文字：最適な投資額は「資本の限界効率が利子率に等しくなるような水準」に決まります。"
+  },
+  {
+    "id": 42,
+    "lec": 3,
+    "page": "p.5",
+    "q": "投資プロジェクトを予想収益率の高いものから順に並べた表（または階段状の右下がりグラフ）を［　　］と呼ぶ。",
+    "answer": "資本の限界効率表",
+    "accept": [
+      "資本の限界効率表",
+      "しほんのげんかいこうりつひょう"
+    ],
+    "note": "投資額の増加に伴って予想収益率が減少するため、投資は利子率の減少関数になります。"
+  },
+  {
+    "id": 43,
+    "lec": 3,
+    "page": "p.6",
+    "q": "銀行借入の金利、社債の約定金利、手持ち資金の機会費用など、企業が投資を行う際の資金調達費用をひとまとめにして［　　］と呼ぶ。",
+    "answer": "利子率",
+    "accept": [
+      "利子率",
+      "りしりつ",
+      "市場の利子率",
+      "市場利子率"
+    ],
+    "note": "スライドp.6青文字：「企業が投資を行う際の費用は市場の利子率」です。"
+  },
+  {
+    "id": 44,
+    "lec": 3,
+    "page": "p.12",
+    "q": "実質利子率 r と名目利子率 i の関係式 r = i - π^e において、現在から1年後の物価上昇率の予想を表す π^e を［　　］という。",
+    "answer": "期待物価上昇率",
+    "accept": [
+      "期待物価上昇率",
+      "きたいぶっかじょうしょうりつ",
+      "期待インフレ率"
+    ],
+    "note": "短期分析（第2〜9講）では物価一定と仮定するため π^e = 0 となり、実質利子率と名目利子率は等しくなります。"
+  },
+  {
+    "id": 45,
+    "lec": 3,
+    "page": "p.18",
+    "q": "財市場を均衡させる利子率とGDPの組み合わせを、縦軸に利子率、横軸に所得をとった平面に描いた右下がりの曲線を［　　］という。",
+    "answer": "IS曲線",
+    "accept": [
+      "IS曲線",
+      "ISきょくせん",
+      "あいえすきょくせん"
+    ],
+    "note": "利子率低下→投資増→総需要増→均衡GDP増となるため、IS曲線は右下がりになります。"
+  },
+  {
+    "id": 46,
+    "lec": 3,
+    "page": "p.19",
+    "q": "IS曲線の式 I(i) = S(Y - T) + (T - G) において、政府部門の貯蓄を表す T - G を［　　］と呼ぶ。",
+    "answer": "政府貯蓄",
+    "accept": [
+      "政府貯蓄",
+      "せいふちょちく"
+    ],
+    "note": "租税収入Tから政府支出Gを引いた財政収支に相当します。"
+  },
+  {
+    "id": 47,
+    "lec": 3,
+    "page": "p.19",
+    "q": "一国全体の投資 I(i) が、民間貯蓄 S(Y - T) と政府貯蓄 (T - G) の合計と等しくなる関係 I(i) = S(Y - T) + (T - G) を［　　］と呼ぶ。",
+    "answer": "ISバランス",
+    "accept": [
+      "ISバランス",
+      "ISばらんす",
+      "あいえすばらんす"
+    ],
+    "note": "この式からIS曲線の傾き（Y↑⇒S↑⇒I↑⇒i↓）やシフト（G↑⇒IS右上シフト）を一般の関数形で説明できます。"
+  },
+  {
+    "id": 48,
+    "lec": 3,
+    "page": "p.27",
+    "q": "利子率の変化に対する投資の反応の大きさを表し、これが小さいとIS曲線の傾きが急になり、大きいと緩やかになる指標を［　　］という。",
+    "answer": "投資の利子弾力性",
+    "accept": [
+      "投資の利子弾力性",
+      "とうしのりしだんりょくせい"
+    ],
+    "note": "弾力性が小さいとIを増やすためにiを大きく下げる必要があるため、IS曲線の傾きは急になります。"
+  },
+  {
+    "id": 49,
+    "lec": 4,
+    "page": "p.2",
+    "q": "マクロ経済モデルにおいて、時間を通じて価値を移動できる財・サービスのことを［　　］と考える。",
+    "answer": "資産",
+    "accept": [
+      "資産",
+      "しさん"
+    ],
+    "note": "本講義のマクロ経済モデルでは、資産として「貨幣」と「債券」の2種類のみが存在すると仮定します。"
+  },
+  {
+    "id": 50,
+    "lec": 4,
+    "page": "p.2",
+    "q": "資産のうち、利子がつかず収益はないが流動性が高く、時間を通じて価値を移動できる決済手段（現金通貨＋預金通貨）を［　　］という。",
+    "answer": "貨幣",
+    "accept": [
+      "貨幣",
+      "かへい"
+    ],
+    "note": "現代の貨幣は「中央銀行と銀行システムによって供給されている」（p.4青文字）。"
+  },
+  {
+    "id": 51,
+    "lec": 4,
+    "page": "p.26",
+    "q": "保有者に対して現在から将来にわたり一定期間ごとに予め決められた額の支払いを約束する証書（収益を生み出す資産）を［　　］という。",
+    "answer": "債券",
+    "accept": [
+      "債券",
+      "さいけん"
+    ],
+    "note": "債券の収益率が利子率であり、「債券価格と利子率は逆方向に動く」（p.26青文字）が最重要関係です。"
+  },
+  {
+    "id": 52,
+    "lec": 4,
+    "page": "p.5",
+    "q": "中央銀行と区別して呼ばれる民間銀行のことで、中央銀行とともに銀行システムを構成し貨幣の供給を担う機関を［　　］と呼ぶ。",
+    "answer": "市中銀行",
+    "accept": [
+      "市中銀行",
+      "しちゅうぎんこう"
+    ],
+    "note": "預金（求めに応じて返済すべき借金）を受け入れ、貸出や資産保有を行うのが本来の業務です。"
+  },
+  {
+    "id": 53,
+    "lec": 4,
+    "page": "p.6",
+    "q": "預金者の引き出しに応じるため、市中銀行が預金の一部を容易に現金化できる資産（中央銀行当座預金）として保有する資金を［　　］という。",
+    "answer": "準備",
+    "accept": [
+      "準備",
+      "じゅんび",
+      "準備預金"
+    ],
+    "note": "スライドp.6・p.7青文字：預金の一部を準備として中央銀行の当座預金に保有し、残りを貸出等に回します。"
+  },
+  {
+    "id": 54,
+    "lec": 4,
+    "page": "p.9",
+    "q": "市中銀行が預金で集めた資金を負債として保有する3つの資産形態は、準備、貸出、および［　　］である。",
+    "answer": "国債",
+    "accept": [
+      "国債",
+      "こくさい"
+    ],
+    "note": "スライドp.9青文字：市中銀行は預金を負債として「準備・国債・貸出」の3形態で資産を保有します。"
+  },
+  {
+    "id": 55,
+    "lec": 4,
+    "page": "p.9",
+    "q": "市中銀行のバランスシートの資産側にある3項目のうち、他の企業に資金を貸し出した金額を表す項目を［　　］という。",
+    "answer": "貸出",
+    "accept": [
+      "貸出",
+      "かしだし",
+      "貸出し"
+    ],
+    "note": "買いオペで準備が増えると、銀行は収益を稼ぐために企業への貸出を増やし、預金通貨が拡大します。"
+  },
+  {
+    "id": 56,
+    "lec": 4,
+    "page": "p.11",
+    "q": "物価を表す代表的な物価指数のうち、消費者が購入する財・サービスの価格水準を示す指数を［　　］という。",
+    "answer": "消費者物価指数",
+    "accept": [
+      "消費者物価指数",
+      "しょうひしゃぶっかしすう",
+      "CPI"
+    ],
+    "note": "スライドp.11青文字：現代の管理通貨制度のもと、中央銀行の目的は貨幣量をコントロールし物価を安定させることです。"
+  },
+  {
+    "id": 57,
+    "lec": 4,
+    "page": "p.11",
+    "q": "物価を表す代表的な物価指数のうち、企業間で取引される財の価格水準を示す指数を［　　］という。",
+    "answer": "企業物価指数",
+    "accept": [
+      "企業物価指数",
+      "きぎょうぶっかしすう",
+      "CGPI"
+    ],
+    "note": "消費者物価指数と並ぶ代表的な物価指数としてスライドp.11で青文字になっています。"
+  },
+  {
+    "id": 58,
+    "lec": 4,
+    "page": "p.12",
+    "q": "市中銀行が日本銀行に保有する当座預金であり、日本銀行が預金通貨を間接的にコントロールするための窓口となる口座を［　　］と呼ぶ。",
+    "answer": "日銀当座預金",
+    "accept": [
+      "日銀当座預金",
+      "にちぎんとうざよきん",
+      "中央銀行当座預金"
+    ],
+    "note": "現金通貨は中央銀行が直接発行・管理し、預金通貨は日銀当座預金を通じた取引でコントロールします。"
+  },
+  {
+    "id": 59,
+    "lec": 4,
+    "page": "p.16",
+    "q": "銀行が預金の受け入れと貸出を連鎖させることで、当初受け入れた預金に対して何倍もの預金が銀行システム全体に生み出されることを［　　］と呼ぶ。",
+    "answer": "信用創造",
+    "accept": [
+      "信用創造",
+      "しんようそうぞう"
+    ],
+    "note": "預金準備率αのとき、当初の預金Dは銀行システム全体で D/α の預金増加を生み出します。"
+  },
+  {
+    "id": 60,
+    "lec": 4,
+    "page": "p.18",
+    "q": "日本銀行が市中銀行との間で国債を売買し、日銀当座預金の残高をコントロールする取引を［　　］（オペレーション／オペ）と呼ぶ。",
+    "answer": "公開市場操作",
+    "accept": [
+      "公開市場操作",
+      "こうかいしじょうそうさ",
+      "オペレーション",
+      "オペ"
+    ],
+    "note": "スライドp.18では「公開市場操作」と「オペレーション」の両方が青文字で強調されています。"
+  },
+  {
+    "id": 61,
+    "lec": 4,
+    "page": "p.18",
+    "q": "公開市場操作のうち、日本銀行が市中銀行に対して国債を売り、日銀当座預金と貨幣量を減少させる操作を［　　］と呼ぶ。",
+    "answer": "売りオペ",
+    "accept": [
+      "売りオペ",
+      "うりおぺ",
+      "売りオペレーション"
+    ],
+    "note": "国債の売却代金を日銀当座預金から引き落とすため、準備が減り貨幣量が減少します。"
+  },
+  {
+    "id": 62,
+    "lec": 4,
+    "page": "p.18",
+    "q": "公開市場操作のうち、日本銀行が市中銀行から国債を買い、日銀当座預金と貨幣量を増加させる操作を［　　］と呼ぶ。",
+    "answer": "買いオペ",
+    "accept": [
+      "買いオペ",
+      "かいおぺ",
+      "買いオペレーション"
+    ],
+    "note": "買い取った国債の代金を日銀当座預金に振り込むため、準備が増えて貸出・貨幣量が増加します。"
+  },
+  {
+    "id": 63,
+    "lec": 4,
+    "page": "p.23",
+    "q": "中央銀行の当座預金と現金通貨の合計であり、中央銀行が直接コントロールできる貨幣量（H）を［　　］（マネタリーベース／ベースマネー）と呼ぶ。",
+    "answer": "ハイパワード・マネー",
+    "accept": [
+      "ハイパワード・マネー",
+      "ハイパワードマネー",
+      "マネタリーベース",
+      "ベースマネー"
+    ],
+    "note": "スライドp.23ではハイパワード・マネー、マネタリーベース、ベースマネーの3語すべてが青文字です。"
+  },
+  {
+    "id": 64,
+    "lec": 4,
+    "page": "p.23",
+    "q": "現金通貨と預金通貨の合計であり、物価安定などを目的として最終的にコントロールしたい貨幣量（M）を［　　］（日銀ではマネーストック）と呼ぶ。",
+    "answer": "マネーサプライ",
+    "accept": [
+      "マネーサプライ",
+      "マネーストック",
+      "まねーさぷらい",
+      "まねーすとっく"
+    ],
+    "note": "ハイパワード・マネーはマネーサプライをコントロールするための「種金」の役割を果たします。"
+  },
+  {
+    "id": 65,
+    "lec": 4,
+    "page": "p.25",
+    "q": "M = {(β + 1) / (β + α)}・H において、ハイパワード・マネーの何倍の貨幣量が生み出されるかを示す倍率 (β + 1) / (β + α) を［　　］（信用乗数）と呼ぶ。",
+    "answer": "貨幣乗数",
+    "accept": [
+      "貨幣乗数",
+      "かへいじょうすう",
+      "信用乗数",
+      "しんようじょうすう"
+    ],
+    "note": "0 < α < 1 のため貨幣乗数は1より大きくなります（βは現金預金比率、αは預金準備率）。"
+  },
+  {
+    "id": 66,
+    "lec": 4,
+    "page": "p.27",
+    "q": "額面より低い価格で発行され、途中の利息がゼロで満期時に額面金額が支払われる債券を［　　］という。",
+    "answer": "割引債",
+    "accept": [
+      "割引債",
+      "わりびきさい"
+    ],
+    "note": "1年後にa円得られる割引債の現在価格pは p = a / (1 + i) となり、i上昇でp下落が明快に分かります。"
+  },
+  {
+    "id": 67,
+    "lec": 4,
+    "page": "p.28",
+    "q": "p = a / (1 + i) のように、将来の価値が現在どれだけの価値に相当するかを利子率で割り引いて評価した値を［　　］という。",
+    "answer": "割引現在価値",
+    "accept": [
+      "割引現在価値",
+      "わりびきげんざいかち"
+    ],
+    "note": "スライドp.28青文字：「将来の価値が現在どれだけの価値に相当するかを評価した値」が割引現在価値です。"
+  },
+  {
+    "id": 68,
+    "lec": 4,
+    "page": "p.29",
+    "q": "債券を保有し続けることで得られる利子などの収益のことを［　　］という。",
+    "answer": "インカム・ゲイン",
+    "accept": [
+      "インカム・ゲイン",
+      "インカムゲイン",
+      "いんかむげいん"
+    ],
+    "note": "保有収益がインカム・ゲイン、売却時の価格差益がキャピタル・ゲインです。"
+  },
+  {
+    "id": 69,
+    "lec": 4,
+    "page": "p.29",
+    "q": "債券を売却するとき、現時点の価格が購入時の価格より上がったことで得られる売買差益を［　　］という。",
+    "answer": "キャピタル・ゲイン",
+    "accept": [
+      "キャピタル・ゲイン",
+      "キャピタルゲイン",
+      "きゃぴたるげいん"
+    ],
+    "note": "利子率が低下すると債券価格が上昇するため、キャピタル・ゲインが発生します。"
+  },
+  {
+    "id": 70,
+    "lec": 4,
+    "page": "p.29",
+    "q": "債券を売却するとき、現時点の価格が購入時の価格より下がったことで生じる売買差損を［　　］という。",
+    "answer": "キャピタル・ロス",
+    "accept": [
+      "キャピタル・ロス",
+      "キャピタルロス",
+      "きゃぴたるろす"
+    ],
+    "note": "利子率が上昇すると債券価格が下落するため、キャピタル・ロスが発生します。"
+  },
+  {
+    "id": 71,
+    "lec": 4,
+    "page": "p.34",
+    "q": "実質利子率 r、名目利子率 i、期待物価上昇率 π^e の関係を表す式 r = i - π^e を［　　］という。",
+    "answer": "フィッシャー方程式",
+    "accept": [
+      "フィッシャー方程式",
+      "ふぃっしゃーほうていしき"
+    ],
+    "note": "物価上昇による購買力の目減りを考慮した実質的な利子率を示す基本方程式です。"
+  },
+  {
+    "id": 72,
+    "lec": 5,
+    "page": "p.7",
+    "q": "資産市場の均衡を分析する際、貨幣市場か債券市場のどちらか一方の市場のみを考えれば十分であるという法則を［　　］という。",
+    "answer": "ワルラス法則",
+    "accept": [
+      "ワルラス法則",
+      "ワルラスの法則",
+      "資産市場におけるワルラス法則",
+      "わるらすほうそく"
+    ],
+    "note": "(M/P - L) + (B^S/P - B^D) = 0 より、貨幣市場が均衡すれば債券市場も自動的に均衡します。"
+  },
+  {
+    "id": 73,
+    "lec": 5,
+    "page": "p.8",
+    "q": "貨幣に対する3つの需要動機のうち、日々の決済のために貨幣を保有しようとする動機（Yの増加関数）を［　　］という。",
+    "answer": "取引動機",
+    "accept": [
+      "取引動機",
+      "とりひきどうき",
+      "取引"
+    ],
+    "note": "所得Yが増えると取引額が増えるため、貨幣需要Lは増加します。"
+  },
+  {
+    "id": 74,
+    "lec": 5,
+    "page": "p.8",
+    "q": "貨幣に対する3つの需要動機のうち、不測の事態や急な出費に備えて貨幣を保有しようとする動機（Yの増加関数）を［　　］という。",
+    "answer": "予備的動機",
+    "accept": [
+      "予備的動機",
+      "よびてきどうき",
+      "予備的"
+    ],
+    "note": "取引動機と予備的動機はともに所得Yの増加関数です。"
+  },
+  {
+    "id": 75,
+    "lec": 5,
+    "page": "p.8",
+    "q": "貨幣に対する3つの需要動機のうち、利子率の変化（債券価格変動リスク等）に応じて貨幣保有を調整する動機（iの減少関数）を［　　］という。",
+    "answer": "投機的動機",
+    "accept": [
+      "投機的動機",
+      "とうきてきどうき",
+      "投機的"
+    ],
+    "note": "利子率iが上昇すると貨幣需要Lは減少し、iが低下するとLは増加します。"
+  },
+  {
+    "id": 76,
+    "lec": 5,
+    "page": "p.10",
+    "q": "名目貨幣供給量 M を物価水準 P で割った M / P のことを［　　］という。",
+    "answer": "実質貨幣供給量",
+    "accept": [
+      "実質貨幣供給量",
+      "じっしつかへいきょうきゅうりょう"
+    ],
+    "note": "貨幣市場の均衡条件は M / P = L(Y, i)（実質貨幣供給量＝実質貨幣需要量）で表されます。"
+  },
+  {
+    "id": 77,
+    "lec": 5,
+    "page": "p.14",
+    "q": "資産市場のように、家計の貯蓄（フロー変数）と企業の投資（フロー変数）をつなげる役割を担う仕組みと制度の総称を［　　］と呼ぶ。",
+    "answer": "金融システム",
+    "accept": [
+      "金融システム",
+      "きんゆうしすてむ"
+    ],
+    "note": "貯蓄と投資をつなげることで、ストック変数である企業の資本量を増加させる役割を果たします。"
+  },
+  {
+    "id": 78,
+    "lec": 6,
+    "page": "p.9",
+    "q": "貨幣市場を均衡させる利子率とGDPの組み合わせを、縦軸に利子率、横軸に所得をとった平面に描いた右上がりの曲線を［　　］という。",
+    "answer": "LM曲線",
+    "accept": [
+      "LM曲線",
+      "LMきょくせん",
+      "えるえむきょくせん"
+    ],
+    "note": "M/P = L(Y, i) において Y↑⇒L↑⇒等号回復のためL↓が必要⇒i↑ となるため右上がりです。"
+  },
+  {
+    "id": 79,
+    "lec": 6,
+    "page": "p.17",
+    "q": "利子率の変化に対する貨幣需要の反応度を表し、これが小さいとLM曲線の傾きが急になり、大きいと緩やかになる指標を［　　］という。",
+    "answer": "貨幣需要の利子弾力性",
+    "accept": [
+      "貨幣需要の利子弾力性",
+      "かへいじゅようのりしだんりょくせい"
+    ],
+    "note": "弾力性が小さいとLを減らすためにiを大きく上げる必要があるため、LM曲線の傾きは急になります。"
+  },
+  {
+    "id": 80,
+    "lec": 7,
+    "page": "p.3",
+    "q": "GDPと利子率という2つの変数を通じて相互に影響し合う財市場と貨幣市場の相互作用を分析するツールを［　　］と呼ぶ。",
+    "answer": "IS-LMモデル",
+    "accept": [
+      "IS-LMモデル",
+      "ISLMモデル",
+      "IS-LM分析",
+      "ISLM分析"
+    ],
+    "note": "IS曲線とLM曲線を同一平面上に描き、両曲線の交点で均衡GDPと均衡利子率を求めます。"
+  },
+  {
+    "id": 81,
+    "lec": 7,
+    "page": "p.6",
+    "q": "IS曲線とLM曲線の交点（均衡GDP Y* と均衡利子率 i*）で、マクロ経済の財市場と資産市場の両方の均衡が成立している状態を［　　］という。",
+    "answer": "同時均衡",
+    "accept": [
+      "同時均衡",
+      "どうじきんこう",
+      "財市場と資産市場の同時均衡"
+    ],
+    "note": "LM曲線上では貨幣市場と同時に債券市場も均衡するため、資産市場全体が均衡します。"
+  },
+  {
+    "id": 82,
+    "lec": 8,
+    "page": "p.7",
+    "q": "政府支出の増加によってGDPが増えると貨幣の取引需要が増え、利子率が上昇して民間投資を減退させてしまう現象を［　　］と呼ぶ。",
+    "answer": "クラウディング・アウト",
+    "accept": [
+      "クラウディング・アウト",
+      "クラウディングアウト",
+      "くらうでぃんぐあうと"
+    ],
+    "note": "貨幣需要の利子弾力性が小さいほど、また投資の利子弾力性が大きいほどクラウディング・アウトは大きくなります。"
+  },
+  {
+    "id": 83,
+    "lec": 8,
+    "page": "p.14",
+    "q": "貨幣需要の利子弾力性が非常に大きく、LM曲線が水平な部分を持ってしまうケースを［　　］と呼ぶ。",
+    "answer": "流動性の罠",
+    "accept": [
+      "流動性の罠",
+      "流動性のわな",
+      "りゅうどうせいのわな"
+    ],
+    "note": "流動性の罠では財政政策のクラウディング・アウトが全く起きず効果大、逆に金融政策は無効になります（第9講p.14）。"
+  },
+  {
+    "id": 84,
+    "lec": 9,
+    "page": "p.2",
+    "q": "中央銀行（日本銀行）が貨幣供給量を変化させることによってマクロ経済の状態に影響を与える政策を［　　］という。",
+    "answer": "金融政策",
+    "accept": [
+      "金融政策",
+      "きんゆうせいさく"
+    ],
+    "note": "貨幣供給量MはLM曲線にのみ含まれるため、金融政策はLM曲線のみをシフトさせます。"
+  },
+  {
+    "id": 85,
+    "lec": 9,
+    "page": "p.2",
+    "q": "金融政策の担い手として貨幣供給量を操作し、物価の安定を図る銀行（日本では日本銀行）を［　　］という。",
+    "answer": "中央銀行",
+    "accept": [
+      "中央銀行",
+      "ちゅうおうぎんこう",
+      "日本銀行"
+    ],
+    "note": "ハイパワード・マネーHを通じて貨幣供給量M = {(β+1)/(β+α)}H に影響を与えます。"
+  },
+  {
+    "id": 86,
+    "lec": 9,
+    "page": "p.2",
+    "q": "金融政策において、中央銀行が貨幣供給量を増加させることを［　　］という。",
+    "answer": "金融緩和",
+    "accept": [
+      "金融緩和",
+      "きんゆうかんわ",
+      "金融緩和政策"
+    ],
+    "note": "金融緩和によりLM曲線は右下方へシフトし、均衡GDPは増加、均衡利子率は下落します。"
+  },
+  {
+    "id": 87,
+    "lec": 9,
+    "page": "p.2",
+    "q": "金融政策において、中央銀行が貨幣供給量を減少させることを［　　］という。",
+    "answer": "金融引締め",
+    "accept": [
+      "金融引締め",
+      "金融引き締め",
+      "きんゆうひきしめ",
+      "金融引締め政策",
+      "金融引き締め政策"
+    ],
+    "note": "金融引締めによりLM曲線は左上方へシフトし、均衡GDPは減少、均衡利子率は上昇します。"
+  },
+  {
+    "id": 88,
+    "lec": 9,
+    "page": "p.4",
+    "q": "金融政策の3つの代表的手段のうち、日本銀行が市中銀行から債券や手形を売買してハイパワード・マネーを増減させる手段を［　　］という。",
+    "answer": "債券・手形オペレーション",
+    "accept": [
+      "債券・手形オペレーション",
+      "債券手形オペレーション",
+      "公開市場操作",
+      "オペレーション"
+    ],
+    "note": "スライドp.4青文字の3手段の1つ。債券・手形の購入でハイパワード・マネーが増加します。"
+  },
+  {
+    "id": 89,
+    "lec": 9,
+    "page": "p.4",
+    "q": "金融政策の3つの代表的手段のうち、債券・手形オペレーション、預金準備率の変更と並ぶ、日本銀行による民間銀行への融資手段を［　　］という。",
+    "answer": "日本銀行貸出し",
+    "accept": [
+      "日本銀行貸出し",
+      "日本銀行貸出",
+      "日銀貸出し",
+      "日銀貸出",
+      "にほんぎんこうかしだし"
+    ],
+    "note": "スライドp.4青文字。3手段（債券・手形オペレーション、日本銀行貸出し、預金準備率の変更）をセットで覚えましょう。"
+  },
+  {
+    "id": 90,
+    "lec": 9,
+    "page": "p.4",
+    "q": "金融政策の3つの代表的手段のうち、貨幣乗数の分母にある準備率 α を直接操作する手段を［　　］という。",
+    "answer": "預金準備率の変更",
+    "accept": [
+      "預金準備率の変更",
+      "預金準備率操作",
+      "よきんじゅんびりつのへんこう",
+      "預金準備率"
+    ],
+    "note": "準備率αを引き下げると貨幣乗数 (β+1)/(β+α) が大きくなり、マネーサプライが増加します。"
+  }
+];
+
+    const STORAGE_KEY = "macro_slide_blue_v1";
+    let progress = loadProgress();
+    let selectedLecs = new Set([1,2,3,4,5,6,7,8,9]);
+    let selectedMode = "order";
+    let listFilterLec = 0; // 0 = all
+    let redsheetOn = false;
+
+    // Quiz session state
+    let queue = [];
+    let currentIndex = 0;
+    let sessionCorrect = 0;
+    let sessionWrongIds = [];
+    let answered = false;
+    let hintLevel = 0;
+    let isComposing = false;
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+    }
+
+    // 表記ゆれ正規化（長音「ー」は維持）
+    function normalize(str) {
+      if (!str) return "";
+      let s = str.trim();
+      // 全角英数・記号→半角
+      s = s.replace(/[！-～]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+      s = s.toLowerCase();
+      // 空白・中黒・ハイフン・括弧・句読点を除去（カタカナ長音「ー」は保持）
+      s = s.replace(/[\s\u3000・･\-−‐()（）「」『』、。,.]/g, "");
+      return s;
+    }
+
+    function isMatch(userStr, q) {
+      const normUser = normalize(userStr);
+      if (!normUser) return false;
+      const targets = [q.answer, ...(q.accept || [])];
+      return targets.some(t => normalize(t) === normUser);
+    }
+
+    // DOM elements
+    const viewHome = document.getElementById("viewHome");
+    const viewQuiz = document.getElementById("viewQuiz");
+    const viewFinish = document.getElementById("viewFinish");
+    const viewList = document.getElementById("viewList");
+    const navHome = document.getElementById("navHome");
+    const navList = document.getElementById("navList");
+
+    function showView(name) {
+      viewHome.classList.add("hidden");
+      viewQuiz.classList.add("hidden");
+      viewFinish.classList.add("hidden");
+      viewList.classList.add("hidden");
+      navHome.classList.toggle("active", name === "home");
+      navList.classList.toggle("active", name === "list");
+      if (name === "home") {
+        viewHome.classList.remove("hidden");
+        renderHome();
+      } else if (name === "quiz") {
+        viewQuiz.classList.remove("hidden");
+      } else if (name === "finish") {
+        viewFinish.classList.remove("hidden");
+      } else if (name === "list") {
+        viewList.classList.remove("hidden");
+        renderList();
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function getFilteredQuestions() {
+      let arr = QUESTIONS.filter(q => selectedLecs.has(q.lec));
+      if (selectedMode === "unmastered") {
+        arr = arr.filter(q => progress[q.id] !== "ok");
+      } else if (selectedMode === "weak") {
+        arr = arr.filter(q => progress[q.id] === "ng");
+      }
+      return arr;
+    }
+
+    function renderHome() {
+      const mastered = QUESTIONS.filter(q => progress[q.id] === "ok").length;
+      const weak = QUESTIONS.filter(q => progress[q.id] === "ng").length;
+      const rate = Math.round((mastered / QUESTIONS.length) * 100);
+      document.getElementById("statMastered").textContent = `${mastered} / ${QUESTIONS.length}`;
+      document.getElementById("statWeak").textContent = weak;
+      document.getElementById("statRate").textContent = `${rate}%`;
+      document.getElementById("homeProgressBar").style.width = `${rate}%`;
+
+      // Lecture chips
+      const chipWrap = document.getElementById("lectureChips");
+      chipWrap.innerHTML = "";
+      for (let i = 1; i <= 9; i++) {
+        const count = QUESTIONS.filter(q => q.lec === i).length;
+        const btn = document.createElement("button");
+        btn.className = "chip" + (selectedLecs.has(i) ? " selected" : "");
+        btn.innerHTML = `第${i}講<small>(${count})</small>`;
+        btn.onclick = () => {
+          if (selectedLecs.has(i)) selectedLecs.delete(i);
+          else selectedLecs.add(i);
+          renderHome();
+        };
+        chipWrap.appendChild(btn);
+      }
+
+      const filtered = getFilteredQuestions();
+      const startBtn = document.getElementById("startBtn");
+      startBtn.disabled = filtered.length === 0;
+      startBtn.textContent = filtered.length > 0
+        ? `演習スタート（${filtered.length}問）`
+        : "該当する問題がありません";
+    }
+
+    // Mode buttons
+    document.querySelectorAll("#modeGrid .mode-btn").forEach(btn => {
+      btn.onclick = () => {
+        selectedMode = btn.dataset.mode;
+        document.querySelectorAll("#modeGrid .mode-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        renderHome();
+      };
+    });
+
+    document.getElementById("toggleAllLecs").onclick = () => {
+      if (selectedLecs.size === 9) selectedLecs.clear();
+      else selectedLecs = new Set([1,2,3,4,5,6,7,8,9]);
+      renderHome();
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      if (confirm("習得履歴をすべてリセットしますか？")) {
+        progress = {};
+        saveProgress();
+        renderHome();
+      }
+    };
+
+    function startQuiz(customQueue) {
+      queue = customQueue ? [...customQueue] : getFilteredQuestions();
+      if (queue.length === 0) return;
+      if (!customQueue && selectedMode === "random") {
+        for (let i = queue.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [queue[i], queue[j]] = [queue[j], queue[i]];
+        }
+      }
+      currentIndex = 0;
+      sessionCorrect = 0;
+      sessionWrongIds = [];
+      showView("quiz");
+      renderQuestion();
+    }
+
+    document.getElementById("startBtn").onclick = () => startQuiz();
+
+    const ansInput = document.getElementById("ansInput");
+    const hintBox = document.getElementById("hintBox");
+    const resultBox = document.getElementById("resultBox");
+    const beforeAnswerBtns = document.getElementById("beforeAnswerBtns");
+    const selfGradeBtn = document.getElementById("selfGradeBtn");
+
+    function renderQuestion() {
+      const q = queue[currentIndex];
+      answered = false;
+      hintLevel = 0;
+
+      document.getElementById("quizBadge").textContent = `第${q.lec}講 ${q.page}（No.${q.id}）`;
+      document.getElementById("quizCounter").textContent = `${currentIndex + 1} / ${queue.length}`;
+      document.getElementById("quizProgressBar").style.width = `${(currentIndex / queue.length) * 100}%`;
+
+      const formattedQ = q.q.replace("［　　］", `<span class="blank-pill" id="blankSlot">？</span>`);
+      document.getElementById("quizText").innerHTML = formattedQ;
+
+      ansInput.value = "";
+      ansInput.disabled = false;
+      beforeAnswerBtns.classList.remove("hidden");
+      hintBox.classList.add("hidden");
+      resultBox.classList.add("hidden");
+      selfGradeBtn.classList.add("hidden");
+      setTimeout(() => ansInput.focus(), 50);
+    }
+
+    function showHint() {
+      const q = queue[currentIndex];
+      hintLevel++;
+      const ans = q.answer;
+      hintBox.classList.remove("hidden");
+      if (hintLevel === 1) {
+        hintBox.textContent = `ヒント1：${ans.length}文字 ／ 最初の文字は「${ans.charAt(0)}」`;
+      } else {
+        const half = Math.max(2, Math.ceil(ans.length / 2));
+        hintBox.textContent = `ヒント2：「${ans.slice(0, half)}…」 （全${ans.length}文字）`;
+      }
+    }
+
+    function submitAnswer(isPass = false) {
+      if (answered) return;
+      const q = queue[currentIndex];
+      const userVal = isPass ? "" : ansInput.value.trim();
+      const ok = !isPass && isMatch(userVal, q);
+
+      answered = true;
+      ansInput.disabled = true;
+      beforeAnswerBtns.classList.add("hidden");
+
+      const blankSlot = document.getElementById("blankSlot");
+      if (blankSlot) blankSlot.textContent = q.answer;
+
+      resultBox.classList.remove("hidden", "ok", "ng");
+      resultBox.classList.add(ok ? "ok" : "ng");
+
+      document.getElementById("resultTitle").textContent = ok ? "正解！" : (isPass ? "パス" : "不正解");
+      document.getElementById("userAnsEcho").textContent = isPass ? "" : `あなたの解答：${userVal || "（未入力）"}`;
+      document.getElementById("correctAnsText").textContent = `正解：${q.answer}`;
+      document.getElementById("noteText").textContent = `スライド青文字ポイント：${q.note}`;
+
+      if (ok) {
+        sessionCorrect++;
+        progress[q.id] = "ok";
+        selfGradeBtn.classList.add("hidden");
+      } else {
+        sessionWrongIds.push(q.id);
+        progress[q.id] = "ng";
+        selfGradeBtn.classList.remove("hidden");
+      }
+      saveProgress();
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = currentIndex + 1 < queue.length ? "次の問題へ（Enter）" : "結果を見る（Enter）";
+    }
+
+    selfGradeBtn.onclick = () => {
+      const q = queue[currentIndex];
+      progress[q.id] = "ok";
+      saveProgress();
+      sessionCorrect++;
+      sessionWrongIds = sessionWrongIds.filter(id => id !== q.id);
+      resultBox.classList.remove("ng");
+      resultBox.classList.add("ok");
+      document.getElementById("resultTitle").textContent = "正解！（自己採点）";
+      selfGradeBtn.classList.add("hidden");
+    };
+
+    function nextQuestion() {
+      if (!answered) return;
+      if (currentIndex + 1 < queue.length) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showFinish();
+      }
+    }
+
+    function showFinish() {
+      showView("finish");
+      const total = queue.length;
+      const pct = total ? Math.round((sessionCorrect / total) * 100) : 0;
+      document.getElementById("finishScore").textContent = `${sessionCorrect} / ${total}`;
+      document.getElementById("finishSub").textContent = `正答率 ${pct}% ／ 全90問中の習得率 ${Math.round((QUESTIONS.filter(q => progress[q.id] === "ok").length / 90) * 100)}%`;
+      const retryBtn = document.getElementById("retryWrongBtn");
+      retryBtn.classList.toggle("hidden", sessionWrongIds.length === 0);
+      retryBtn.textContent = `間違えた問題だけ解き直す（${sessionWrongIds.length}問）`;
+    }
+
+    document.getElementById("submitBtn").onclick = () => submitAnswer(false);
+    document.getElementById("hintBtn").onclick = showHint;
+    document.getElementById("passBtn").onclick = () => submitAnswer(true);
+    document.getElementById("nextBtn").onclick = nextQuestion;
+    document.getElementById("quitQuizBtn").onclick = () => showView("home");
+    document.getElementById("backHomeFromFinish").onclick = () => showView("home");
+    document.getElementById("retryWrongBtn").onclick = () => {
+      const wrongQs = QUESTIONS.filter(q => sessionWrongIds.includes(q.id));
+      startQuiz(wrongQs);
+    };
+
+    // 日本語IME完全対応 Enter制御
+    ansInput.addEventListener("compositionstart", () => { isComposing = true; });
+    ansInput.addEventListener("compositionend", () => { isComposing = false; });
+    ansInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        if (isComposing || e.isComposing || e.keyCode === 229) return;
+        e.preventDefault();
+        if (!answered) submitAnswer(false);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (viewQuiz.classList.contains("hidden")) return;
+      if (e.key === "Enter" && answered) {
+        if (isComposing || e.isComposing || e.keyCode === 229) return;
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // 一覧・赤シート画面
+    function renderList() {
+      const lecBar = document.getElementById("listLecFilter");
+      lecBar.innerHTML = "";
+      for (let i = 0; i <= 9; i++) {
+        const btn = document.createElement("button");
+        btn.className = "chip" + (listFilterLec === i ? " selected" : "");
+        btn.textContent = i === 0 ? "すべて" : `第${i}講`;
+        btn.onclick = () => { listFilterLec = i; renderList(); };
+        lecBar.appendChild(btn);
+      }
+
+      const kw = normalize(document.getElementById("searchInput").value);
+      const filtered = QUESTIONS.filter(q => {
+        if (listFilterLec !== 0 && q.lec !== listFilterLec) return false;
+        if (!kw) return true;
+        return normalize(q.answer).includes(kw) || normalize(q.q).includes(kw) || normalize(q.note).includes(kw);
+      });
+
+      document.getElementById("listCount").textContent = `表示件数：${filtered.length} / ${QUESTIONS.length}問`;
+      const container = document.getElementById("listContainer");
+      container.innerHTML = "";
+
+      filtered.forEach(q => {
+        const st = progress[q.id];
+        const statusLabel = st === "ok" ? "習得済" : (st === "ng" ? "要復習" : "未演習");
+        const statusCls = st === "ok" ? "ok" : (st === "ng" ? "ng" : "none");
+
+        const item = document.createElement("div");
+        item.className = "list-item";
+        item.innerHTML = `
+          <div class="list-item-head">
+            <span class="badge-lec">No.${q.id} ｜ 第${q.lec}講 ${q.page}</span>
+            <span class="status-dot ${statusCls}">${statusLabel}</span>
+          </div>
+          <div class="list-ans ${redsheetOn ? "masked" : ""}">${q.answer}</div>
+          <p class="list-q">${q.q}</p>
+          <p class="list-note">${q.note}</p>
+        `;
+        const ansEl = item.querySelector(".list-ans");
+        ansEl.onclick = () => {
+          if (redsheetOn) ansEl.classList.toggle("masked");
+        };
+        container.appendChild(item);
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderList);
+    document.getElementById("redsheetToggle").onclick = () => {
+      redsheetOn = !redsheetOn;
+      document.getElementById("redsheetState").textContent = redsheetOn ? "ON" : "OFF";
+      renderList();
+    };
+
+    navHome.onclick = () => showView("home");
+    navList.onclick = () => showView("list");
+    document.getElementById("goHomeBrand").onclick = () => showView("home");
+
+    renderHome();
+  </script>
+</body>
+</html>
